@@ -42,7 +42,7 @@ jobs:
           export PATH="$HOME/clang/bin:$PATH"
           DEFCONFIG=$(find arch/arm64/configs -iname "*x01bd*defconfig" -o -iname "*aghisna*defconfig" -o -iname "*asus*defconfig" | sed 's|arch/arm64/configs/||' | head -n 1)
           make O=out ARCH=arm64 "$DEFCONFIG"
-          echo "CONFIG_KSU=y" >> out/.config
+          ./scripts/config --file out/.config -e CONFIG_KSU -d CONFIG_COMPAT_VDSO
           make O=out ARCH=arm64 olddefconfig
           make -j$(nproc --all) O=out \
             ARCH=arm64 \
@@ -55,9 +55,7 @@ jobs:
             STRIP=llvm-strip \
             CLANG_TRIPLE=aarch64-linux-gnu- \
             CROSS_COMPILE=aarch64-linux-gnu- \
-            CROSS_COMPILE_ARM32=arm-linux-gnueabi- \
-            CROSS_COMPILE_COMPAT=arm-linux-gnueabi- \
-            CC_COMPAT="clang --target=arm-linux-gnueabi"
+            CROSS_COMPILE_ARM32=arm-linux-gnueabi-
 
       - name: Package with AnyKernel3
         run: |

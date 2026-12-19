@@ -40,7 +40,9 @@ jobs:
           export ARCH=arm64
           export SUBARCH=arm64
           export PATH="$HOME/clang/bin:$PATH"
-          make O=out ARCH=arm64 X01BD_defconfig
+          DEFCONFIG=$(find arch/arm64/configs -name "*X01BD*defconfig" | sed 's|arch/arm64/configs/||' | head -n 1)
+          echo "Found defconfig: $DEFCONFIG"
+          make O=out ARCH=arm64 "$DEFCONFIG"
           echo "CONFIG_KSU=y" >> out/.config
           make O=out ARCH=arm64 olddefconfig
           make -j$(nproc --all) O=out \

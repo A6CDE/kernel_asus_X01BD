@@ -39,7 +39,7 @@ jobs:
         run: |
           export ARCH=arm64
           export SUBARCH=arm64
-          export PATH="$HOME/clang/bin:$PATH"
+          export PATH="$HOME/clang/bin:/usr/bin:$PATH"
           DEFCONFIG=$(find arch/arm64/configs -iname "*x01bd*defconfig" -o -iname "*aghisna*defconfig" -o -iname "*asus*defconfig" | sed 's|arch/arm64/configs/||' | head -n 1)
           make O=out ARCH=arm64 "$DEFCONFIG"
           ./scripts/config --file out/.config -e CONFIG_KSU -d CONFIG_COMPAT_VDSO
@@ -47,13 +47,13 @@ jobs:
           make -j$(nproc --all) O=out \
             ARCH=arm64 \
             CC=clang \
-            LD=ld.lld \
             AR=llvm-ar \
             NM=llvm-nm \
             OBJCOPY=llvm-objcopy \
             OBJDUMP=llvm-objdump \
             STRIP=llvm-strip \
             CLANG_TRIPLE=aarch64-linux-gnu- \
+            CLANG_TRIPLE_ARM32=arm-linux-gnueabi- \
             CROSS_COMPILE=aarch64-linux-gnu- \
             CROSS_COMPILE_ARM32=arm-linux-gnueabi-
 
